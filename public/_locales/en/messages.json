@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Web Toolkit",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "A modular toolbox for developers: design system inspector, URL cleaner, JSON viewer and more.",
+    "description": "Extension description"
+  }
+}

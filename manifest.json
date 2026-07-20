@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Web Toolkit",
+  "description": "A modular, plugin-based toolbox for developers: design system inspector, URL cleaner, JSON viewer and more.",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/index.html",
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content-script/index.ts"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-page-palette": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Toggle the Page Palette panel on the current page"
+    },
+    "clean-current-url": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "Copy the current tab's URL with tracking parameters removed"
+    }
+  },
+  "permissions": ["storage", "contextMenus", "clipboardWrite", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
